@@ -8,14 +8,15 @@ const skillGroups = [
     items: [
       "LangGraph",
       "OpenAI & Gemini APIs",
-      "RAG (ChromaDB)",
+      "RAG (in-memory embeddings)",
+      "Prompt Guardrails",
       "LLM-as-judge (LangSmith)",
     ],
   },
   {
     label: "Languages",
     span: "",
-    items: ["Java", "Python", "SQL"],
+    items: ["Java (8, 17)", "Python", "SQL"],
   },
   {
     label: "Core Java",
@@ -30,7 +31,6 @@ const skillGroups = [
       "Cassandra",
       "Redshift",
       "Redis",
-      "ChromaDB",
       "AWS SQS",
       "Kafka",
       "Kinesis Firehose",

@@ -45,8 +45,8 @@ export default function Home() {
               </div>
               <p className="role-focus">Backend platforms · Production GenAI</p>
               <ul>
-                <li>Led <strong>3 engineers</strong> on a report platform that produces <strong>3–5M paper reports</strong> each year. Mentored junior developers and drove code reviews.</li>
-                <li>Built multi-agent AI services with LangGraph, semaphore-capped asyncio concurrency, streamed responses, and a <strong>six-evaluator</strong> LangSmith suite.</li>
+                <li>Led <strong>3 engineers</strong> on a distributed report platform delivering <strong>6M+ paper reports</strong> and <strong>20M+ emails</strong> each year, with end-to-end ownership from HLD/LLD to production observability.</li>
+                <li>Built a multi-agent GenAI assistant on AWS EKS — cut mean latency <strong>26%</strong>, data-API calls <strong>85%</strong>, and LLM cost <strong>13%</strong> while lifting quality to <strong>97.1%</strong> across a 3,825-turn production eval.</li>
               </ul>
             </article>
             <article className="experience-role">

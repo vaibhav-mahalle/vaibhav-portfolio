@@ -20,19 +20,19 @@ const caseStudies: CaseStudy[] = [
     problem:
       "Utility customers ask free-form questions about usage and billing; support teams needed grounded, real-time answers without building a separate bot per use case.",
     approach:
-      "Built the Python/FastAPI backend for a multi-agent chatbot — a LangGraph supervisor routes each query to specialized agents (usage, bill root-cause) whose LLM tools call internal APIs so every answer is grounded in the customer's live account data. Responses stream token-by-token over WebSockets/SSE using asyncio fan-out with semaphore-capped concurrency against rate-limited upstream APIs. Tariff knowledge is served through RAG over ChromaDB, and per-utility pilots roll out via configuration with no code forks; deployed as identical Docker artifacts on AWS EKS across dev/prod.",
+      "Built the Python/FastAPI backend for a supervisor-led multi-agent assistant (four specialists with an optional 3-step planner) behind edge jailbreak/prompt-injection guardrails, deterministic billing/pricing tools, and an in-memory rate-plan embedding index. Chat-start prewarming and two-tier Redis/pod-memory caching (1–7ms warm projections, circuit-breaker fallback) cut redundant API hops; deployed on sticky-session autoscaled AWS EKS with per-utility config overlays and no code forks.",
     result:
-      "Every prompt/model change is gated on a six-evaluator LLM-as-judge suite integrated with LangSmith before it ships — catching regressions before they reach a system customers talk to directly.",
-    tags: ["Python", "FastAPI", "LangGraph", "RAG", "AWS EKS"],
+      "Cut mean answer latency 26% (11.7s to 8.7s), data-API calls per turn 85% (5.37 to 0.82), and LLM cost 13% while lifting quality from 90.6% to 97.1% (0 error answers) across a 3,825-turn production eval, gated via LangSmith traces and multi-evaluator regression suites.",
+    tags: ["Python", "FastAPI", "LangGraph", "Redis", "AWS EKS"],
   },
   {
     title: "Home Energy Report (HER)",
     problem:
       "Utility partners needed millions of personalized paper energy reports assembled and mailed every year, from 30+ interchangeable sections, without the pipeline falling behind during peak billing cycles.",
     approach:
-      "Built the backend APIs and Cassandra/MySQL persistence layer in Java/Spring Boot, plus the PDF generation microservice itself — headless Chrome via CDP, driven by an event-driven SQS daemon that separates normal and priority queues. Report generation is multi-threaded with ExecutorService/CompletableFuture, coordinated with Redis distributed locking, with form population via Apache PDFBox before the finished PDF persists to S3. Led a team of 3 engineers and drove JUnit 5/Mockito-backed code review for on-time releases.",
+      "Built the backend APIs and Cassandra/MySQL persistence layer (month-bounded partition keys, prepared statements, batch ops) in Java/Spring Boot, plus the PDF generation microservice — headless Chrome via CDP4J driven by AWS SQS workers with priority/normal queues and queue-age/DLQ alerting. Report generation is multi-threaded with ExecutorService/CompletableFuture and per-user Redis distributed locking, with form population via Apache PDFBox before S3 persistence. Led a 3-engineer pod with end-to-end ownership across HLD/LLD, JUnit 5/Mockito reviews, mentoring, and incident RCAs.",
     result:
-      "Produces 3–5M paper reports a year across multiple utility partners. QR codes generated via an AWS Lambda image call link each paper report back to a digital session, with scan events streamed through Kinesis Firehose into Redshift for paper-to-digital tracking.",
+      "Delivers 6M+ paper reports a year across multi-tenant utility partners. QR codes generated via AWS Lambda link each paper report back to a digital session, streaming scan events through Kinesis Firehose into S3 and Redshift.",
     tags: ["Java", "Spring Boot", "Cassandra", "AWS SQS", "Redis"],
   },
   {
@@ -40,7 +40,7 @@ const caseStudies: CaseStudy[] = [
     problem:
       "The same energy-insight content going into paper reports also needed to reach customers by email at much higher cadence and volume, across four regions with different formatting needs (NA, EU, Canada, Japan).",
     approach:
-      "Designed and built a scalable, event-driven email microservice in Java/Spring Boot with a plugin-based section-composition engine — 15+ injectable content providers (cost widgets, neighborhood comparisons, appliance breakdowns, energy tips) that compose per campaign without duplicating pipeline code. Delivery runs on AWS SQS with Velocity templates and SparkPost, exponential-backoff retry and SMTP fallback for deliverability, and publishes utility-export event streams via Kafka. Jenkins CI/CD automates testing and deployment on EC2, with Prometheus/Grafana and CloudWatch alerting on delivery rate, failures, and latency.",
+      "Designed and built a scalable, event-driven email microservice in Java/Spring Boot with a plugin-based section-composition engine — 15+ injectable content providers that compose per campaign without duplicating pipeline code. Delivery runs on queue-backed bounded AWS SQS workers with Velocity templates, configurable SparkPost/SMTP providers, and exponential backoff retries (3x, 500ms initial, 4x multiplier), plus structured log/export streams via Kafka. Jenkins CI/CD automates testing and deployment, with Prometheus/Grafana and CloudWatch alerting on latency, failures, and delivery health.",
     result:
       "Delivers 20M+ emails a year with visibility into failures before they become customer-facing incidents.",
     tags: ["Java", "Spring Boot", "Kafka", "AWS SQS"],
