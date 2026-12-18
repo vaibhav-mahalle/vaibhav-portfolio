@@ -7,6 +7,7 @@ export function Header() {
         <Link className="wordmark" href="/">Vaibhav</Link>
         <Link href="/#work">Projects</Link>
         <Link href="/writing">Writing</Link>
+        <Link href="/videos">Videos</Link>
         <Link href="/#labs">Labs</Link>
         <Link href="/about">About</Link>
       </nav>
