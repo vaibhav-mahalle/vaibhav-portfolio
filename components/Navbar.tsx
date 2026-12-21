@@ -23,13 +23,9 @@ export default function Navbar() {
       <div className="max-w-content mx-auto flex items-center justify-between px-6 py-4">
         <Link
           href="/"
-          className="flex items-center gap-2 font-mono text-sm font-medium tracking-wide text-body"
+          className="font-mono text-sm font-medium tracking-wide text-body"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/buffalo.svg" alt="" width={24} height={24} className="h-6 w-6" />
-          <span>
-            <span className="text-accent">~/</span>vaibhav-mahalle
-          </span>
+          <span className="text-accent">~/</span>vaibhav-mahalle
         </Link>
 
         <nav className="hidden md:flex items-center gap-8 font-mono text-xs text-muted">

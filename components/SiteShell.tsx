@@ -4,7 +4,11 @@ export function Header() {
   return (
     <header className="site-header">
       <nav className="garden-nav" aria-label="Main navigation">
-        <Link className="wordmark" href="/">Vaibhav</Link>
+        <Link className="wordmark" href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/buffalo.svg" alt="" width={26} height={26} />
+          Vaibhav
+        </Link>
         <Link href="/#work">Projects</Link>
         <Link href="/writing">Writing</Link>
         <Link href="/videos">Videos</Link>
