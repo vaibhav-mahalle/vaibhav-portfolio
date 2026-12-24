@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 
 const chapters = [
@@ -9,14 +10,14 @@ const chapters = [
   { label: '06', title: 'What I build now', text: 'I build backend systems and production AI. I also make small Labs to explain the ideas behind the work.' },
 ];
 
-export default function Journey() {
+export default function Journey({ children }: { children?: ReactNode }) {
   return (
     <>
       <div className="journey-intro page-wrap">
         <p className="eyebrow">ABOUT · A FEW TURNS ALONG THE WAY</p>
         <h1>One road led<br />to another.</h1>
         <p>A personal story in words, from village lanes to backend engineering.</p>
-        <div className="journey-links"><a href="#chapter-1">Start at the beginning ↓</a><Link href="/#work">Go to the projects ↗</Link><Link href="/proverbs">Marathi proverbs →</Link></div>
+        <div className="journey-links"><a href="#chapter-01">Start at the beginning ↓</a><Link href="/#work">Go to the projects ↗</Link><Link href="/proverbs">Marathi proverbs →</Link></div>
       </div>
       <div className="story-list page-wrap">
         {chapters.map(chapter => (
@@ -27,6 +28,7 @@ export default function Journey() {
           </section>
         ))}
       </div>
+      {children}
       <section className="journey-end page-wrap">
         <p className="eyebrow">THE NEXT CHAPTER</p>
         <h2>Small experiments.<br />New possibilities.</h2>

@@ -1,0 +1,5 @@
+// Ask the workshop for a body or for grass: await ask('cow'), await ask('tree', { ... }), await ask('grass', { ... }). Without a worker the same code runs here.
+const jobs = new Map(), hands = []; let n = 0, alone = null;
+const start = () => { const w = new Worker(new URL('./maker.js', import.meta.url), { type: 'module' }); w.onmessage = ({ data: { id, value, error } }) => { const j = jobs.get(id); jobs.delete(id); error ? j.no(Error(error)) : j.yes(value); }; w.onerror = () => { alone = import('./maker.js'); hands.length = 0; for (const [id, j] of jobs) { jobs.delete(id); here(j.job).then(j.yes, j.no); } }; return w; };
+const here = async job => (await (alone ||= import('./maker.js'))).make(job);
+export const ask = (what, args, hand = what === 'map' || what === 'grass' ? 1 : 0) => { if (alone || typeof Worker === 'undefined') return here({ what, args }); try { hands[hand] ||= start(); } catch { return here({ what, args }); } return new Promise((yes, no) => { const id = ++n, job = { id, what, args }; jobs.set(id, { yes, no, job }); hands[hand].postMessage(job); }); };

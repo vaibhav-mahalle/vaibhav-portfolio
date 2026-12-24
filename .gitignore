@@ -5,3 +5,6 @@ out
 .DS_Store
 *.tsbuildinfo
 lib/posts.generated.json
+public/farm/
+lib/farm.generated.json
+__pycache__

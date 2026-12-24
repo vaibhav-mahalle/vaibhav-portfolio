@@ -1,0 +1,2 @@
+#!/bin/sh
+exec uv run -q --no-project --with numpy,scipy,scikit-image,fast-simplification python "$@" </dev/null
